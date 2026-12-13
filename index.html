@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>URL Shortener</h1>
+      <p class="subtitle">Create short links with an optional custom prefix.</p>
+    </header>
+
+    <form id="shorten-form" class="card" novalidate>
+      <div class="field">
+        <label for="longUrl">Long URL <span class="required">*</span></label>
+        <input
+          type="url"
+          id="longUrl"
+          name="longUrl"
+          placeholder="https://example.com/very/long/destination/path"
+          autocomplete="url"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="prefix">Optional Prefix / Alias</label>
+        <input
+          type="text"
+          id="prefix"
+          name="prefix"
+          placeholder="e.g. my-link (optional)"
+          maxlength="40"
+        />
+        <small class="hint">Letters, numbers, hyphens, or underscores work best.</small>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="submit-btn">Shorten URL</button>
+        <button type="button" id="clear-btn" class="secondary">Clear</button>
+      </div>
+    </form>
+
+    <section id="status-panel" class="card hidden" aria-live="polite">
+      <div id="status-message" class="status-message"></div>
+      <div id="short-url-box" class="short-url-box hidden">
+        <a id="short-url-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" id="copy-btn" class="secondary small">Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
