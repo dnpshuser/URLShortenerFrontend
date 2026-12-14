@@ -4,6 +4,7 @@ const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 //   : "https://urlshortenerbackend-zqh0.onrender.com";
 
 const API_BASE_URL = "https://urlshortenerbackend-zqh0.onrender.com";
+
 const form = document.getElementById("shorten-form");
 const longUrlInput = document.getElementById("longUrl");
 const prefixInput = document.getElementById("prefix");
@@ -16,7 +17,7 @@ const shortUrlBox = document.getElementById("short-url-box");
 const shortUrlLink = document.getElementById("short-url-link");
 const copyBtn = document.getElementById("copy-btn");
 
-function showStatus(type, message, jsonPayload, shortUrl = null) {
+function showStatus(type, message, jsonPayload, shortUrl = null, code = null) {
   statusPanel.classList.remove("hidden");
   statusMessage.className = `status-message ${type}`;
   statusMessage.textContent = message;
@@ -24,7 +25,7 @@ function showStatus(type, message, jsonPayload, shortUrl = null) {
   if (shortUrl) {
     shortUrlBox.classList.remove("hidden");
     shortUrlLink.href = shortUrl;
-    shortUrlLink.textContent = shortUrl;
+    shortUrlLink.textContent = "short.url?" + code;
     copyBtn.textContent = "Copy";
   } else {
     shortUrlBox.classList.add("hidden");
@@ -99,7 +100,8 @@ form.addEventListener("submit", async (event) => {
       "success",
       data.message || "Short URL created.",
       data,
-      resolvedShortUrl
+      resolvedShortUrl,
+      data.code
     );
   } catch (err) {
     showStatus(
@@ -120,7 +122,7 @@ clearBtn.addEventListener("click", () => {
 });
 
 copyBtn.addEventListener("click", async () => {
-  const textToCopy = shortUrlLink.textContent;
+  const textToCopy = shortUrlLink.href;
   if (!textToCopy) return;
 
   try {
